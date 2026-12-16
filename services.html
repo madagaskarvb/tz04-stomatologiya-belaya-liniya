@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Услуги и цены — стоматология «Белая линия»</title>
+  <meta name="description" content="Услуги стоматологии «Белая линия»: консультация, гигиена, лечение кариеса, имплантация, брекеты, детский приём. Цены и запись онлайн.">
+  <meta property="og:title" content="Услуги стоматологии «Белая линия»">
+  <meta property="og:description" content="Консультация 900 ₽, гигиена по акции 3 900 ₽, имплантация от 48 000 ₽, брекеты от 65 000 ₽, детский приём 1 200 ₽.">
+  <meta property="og:image" content="assets/og-cover.svg">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-8LQZ61CQ99"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-8LQZ61CQ99');
+  </script>
+  <script defer src="js/analytics.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="Белая линия — на главную">
+        <span class="logo-mark" aria-hidden="true">🦷</span>
+        <span class="logo-text"><strong>Белая линия</strong><small>стоматологическая клиника</small></span>
+      </a>
+      <button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false" data-menu-toggle>☰</button>
+      <nav class="nav" id="site-nav" aria-label="Основное меню">
+        <a href="index.html" class="nav-link">Главная</a>
+        <a href="services.html" class="nav-link is-active" aria-current="page">Услуги</a>
+        <a href="doctors.html" class="nav-link">Врачи</a>
+        <a href="prices.html" class="nav-link">Цены</a>
+        <a href="checkup.html" class="nav-link">Памятка</a>
+        <a href="contacts.html" class="nav-link">Контакты</a>
+      </nav>
+      <a class="header-phone" href="tel:+79004040440" data-event="contact_click" data-contact-type="tel" data-page-section="header">+7 (900) 404-04-40</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Хлебные крошки">
+          <a href="index.html">Главная</a> <span aria-hidden="true">/</span> <span>Услуги</span>
+        </nav>
+        <h1>Услуги стоматологии «Белая линия»</h1>
+        <p class="lead">Только услуги и цены из прайса клиники. Точную стоимость врач подтверждает после осмотра.</p>
+      </div>
+    </section>
+
+    <!-- Карточки услуг -->
+    <section class="section" aria-labelledby="services-list-title">
+      <div class="container">
+        <h2 id="services-list-title" class="visually-hidden">Список услуг</h2>
+        <div class="grid grid-2">
+          <article class="card service-detail" id="consultation"
+                   data-event="service_view" data-service-name="Консультация" data-page-section="services_list">
+            <h3>Консультация</h3>
+            <p>Первичный осмотр, ответы на вопросы и предварительный план действий. Длительность — около 30 минут.</p>
+            <p class="meta">Длительность: 30 минут</p>
+            <p class="price">900 ₽</p>
+            <button class="btn btn-primary js-select-service" type="button"
+                    data-service-code="consultation"
+                    data-price-from="900"
+                    data-event="select_service"
+                    data-service-name="Консультация"
+                    data-page-section="services_list">
+              Записаться на эту услугу
+            </button>
+          </article>
+
+          <article class="card service-detail is-promo" id="hygiene"
+                   data-event="service_view" data-service-name="Профессиональная гигиена" data-page-section="services_list">
+            <span class="badge">Акция с 1 ноября 2026</span>
+            <h3>Профессиональная гигиена</h3>
+            <p>Комплексная гигиена полости рта. По акции вместе с консультацией — 3 900 ₽.</p>
+            <p class="meta">Длительность: около 60 минут</p>
+            <p class="price">4 500 ₽ <small>по акции 3 900 ₽</small></p>
+            <button class="btn btn-primary js-select-service" type="button"
+                    data-service-code="hygiene"
+                    data-price-from="3900"
+                    data-event="select_service"
+                    data-service-name="Профессиональная гигиена"
+                    data-page-section="services_list">
+              Записаться на эту услугу
+            </button>
+          </article>
+
+          <article class="card service-detail" id="caries"
+                   data-event="service_view" data-service-name="Лечение кариеса" data-page-section="services_list">
+            <h3>Лечение кариеса</h3>
+            <p>Плановая терапия с обсуждением материалов и этапов до начала работы.</p>
+            <p class="meta">Длительность: 45–60 минут</p>
+            <p class="price">от 5 200 ₽</p>
+            <button class="btn btn-primary js-select-service" type="button"
+                    data-service-code="caries"
+                    data-price-from="5200"
+                    data-event="select_service"
+                    data-service-name="Лечение кариеса"
+                    data-page-section="services_list">
+              Записаться на эту услугу
+            </button>
+          </article>
+
+          <article class="card service-detail" id="implant"
+                   data-event="service_view" data-service-name="Имплантация под ключ" data-page-section="services_list">
+            <h3>Имплантация под ключ</h3>
+            <p>Консультация хирурга-имплантолога и поэтапное планирование. Сроки и схема обсуждаются на приёме.</p>
+            <p class="meta">Первичная консультация: 40 минут</p>
+            <p class="price">от 48 000 ₽</p>
+            <button class="btn btn-primary js-select-service" type="button"
+                    data-service-code="implant"
+                    data-price-from="48000"
+                    data-event="select_service"
+                    data-service-name="Имплантация под ключ"
+                    data-page-section="services_list">
+              Записаться на эту услугу
+            </button>
+          </article>
+
+          <article class="card service-detail" id="braces"
+                   data-event="service_view" data-service-name="Брекеты" data-page-section="services_list">
+            <h3>Брекеты</h3>
+            <p>Ортодонтический осмотр и варианты исправления прикуса. План и стоимость — после диагностики.</p>
+            <p class="meta">Первичный осмотр: около 60 минут</p>
+            <p class="price">от 65 000 ₽</p>
+            <button class="btn btn-primary js-select-service" type="button"
+                    data-service-code="braces"
+                    data-price-from="65000"
+                    data-event="select_service"
+                    data-service-name="Брекеты"
+                    data-page-section="services_list">
+              Записаться на эту услугу
+            </button>
+          </article>
+
+          <article class="card service-detail" id="kids"
+                   data-event="service_view" data-service-name="Детский приём" data-page-section="services_list">
+            <h3>Детский приём</h3>
+            <p>Спокойный осмотр и лечение для детей 3–14 лет. Родители могут находиться рядом.</p>
+            <p class="meta">Длительность: 30 минут</p>
+            <p class="price">1 200 ₽</p>
+            <button class="btn btn-primary js-select-service" type="button"
+                    data-service-code="kids"
+                    data-price-from="1200"
+                    data-event="select_service"
+                    data-service-name="Детский приём"
+                    data-page-section="services_list">
+              Записаться на эту услугу
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Детская стоматология -->
+    <section class="section section-alt" id="kids-section" aria-labelledby="kids-title">
+      <div class="container narrow">
+        <h2 id="kids-title">Детская стоматология</h2>
+        <p>Принимаем детей от 3 до 14 лет. На первом визите ребёнок знакомится с врачом и кабинетом, а родители получают понятные рекомендации по уходу.</p>
+        <ul class="check-list">
+          <li>Приём длится 30 минут — без спешки.</li>
+          <li>Родитель может быть рядом с ребёнком.</li>
+          <li>Стоимость первичного детского приёма — 1 200 ₽.</li>
+        </ul>
+        <a class="btn btn-primary"
+           href="contacts.html?service=kids#booking"
+           data-event="cta_click"
+           data-button-name="kids_booking"
+           data-page-section="kids_section">
+          Записаться на детский приём
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p class="footer-brand"><strong>ООО «Белая линия»</strong></p>
+        <p>614 115, г. Новоозёрск, ул. Садовая, д. 3, пом. 1</p>
+        <p>Пн–Сб 09:00–21:00, Вс 10:00–16:00</p>
+      </div>
+      <div>
+        <p><a href="tel:+79004040440" data-event="contact_click" data-contact-type="tel" data-page-section="footer">+7 (900) 404-04-40</a></p>
+        <p><a href="mailto:reception@belaya-liniya.example" data-event="contact_click" data-contact-type="email" data-page-section="footer">reception@belaya-liniya.example</a></p>
+        <p><a href="privacy.html">Политика конфиденциальности</a></p>
+      </div>
+      <div>
+        <p>Соцсети:</p>
+        <ul class="social-list">
+          <li><a href="https://t.me/belaya_liniya" target="_blank" rel="noopener" data-event="social_click" data-network="telegram" data-page-section="footer">Telegram</a></li>
+          <li><a href="https://vk.com/belaya_liniya" target="_blank" rel="noopener" data-event="social_click" data-network="vk" data-page-section="footer">ВКонтакте</a></li>
+          <li><a href="https://youtube.com/@belaya_liniya" target="_blank" rel="noopener" data-event="social_click" data-network="youtube" data-page-section="footer">YouTube</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-legal">
+      <p>Лицензия на медицинскую деятельность № Л041-99999-99/00000001.</p>
+      <p class="footer-warning">Имеются противопоказания. Необходима консультация специалиста.</p>
+    </div>
+  </footer>
+</body>
+</html>

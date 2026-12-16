@@ -1,0 +1,7 @@
+<!-- assets/doctor-1.svg: Анна Ветрова, «АВ» -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320">
+  <rect width="320" height="320" fill="#E3F3F2"/>
+  <circle cx="160" cy="120" r="56" fill="#0F8F8A"/>
+  <path d="M50 320c0-61 49-110 110-110s110 49 110 110z" fill="#0F8F8A"/>
+  <text x="160" y="138" text-anchor="middle" font-family="Manrope, Arial, sans-serif" font-size="48" font-weight="800" fill="#ffffff">АВ</text>
+</svg>

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Запись на приём и контакты — стоматология «Белая линия»</title>
+  <meta name="description" content="Запись на приём в стоматологию «Белая линия»: форма онлайн, телефон, Telegram и WhatsApp. Новоозёрск, ул. Садовая, д. 3.">
+  <meta property="og:title" content="Запись на приём — «Белая линия»">
+  <meta property="og:description" content="Оставьте заявку на гигиену, консультацию или другую услугу. Администратор перезвонит и подтвердит время.">
+  <meta property="og:image" content="assets/og-cover.svg">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-8LQZ61CQ99"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-8LQZ61CQ99');
+  </script>
+  <script defer src="js/analytics.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="Белая линия — на главную">
+        <span class="logo-mark" aria-hidden="true">🦷</span>
+        <span class="logo-text"><strong>Белая линия</strong><small>стоматологическая клиника</small></span>
+      </a>
+      <button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false" data-menu-toggle>☰</button>
+      <nav class="nav" id="site-nav" aria-label="Основное меню">
+        <a href="index.html" class="nav-link">Главная</a>
+        <a href="services.html" class="nav-link">Услуги</a>
+        <a href="doctors.html" class="nav-link">Врачи</a>
+        <a href="prices.html" class="nav-link">Цены</a>
+        <a href="checkup.html" class="nav-link">Памятка</a>
+        <a href="contacts.html" class="nav-link is-active" aria-current="page">Контакты</a>
+      </nav>
+      <a class="header-phone" href="tel:+79004040440" data-event="contact_click" data-contact-type="tel" data-page-section="header">+7 (900) 404-04-40</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Хлебные крошки">
+          <a href="index.html">Главная</a> <span aria-hidden="true">/</span> <span>Запись и контакты</span>
+        </nav>
+        <h1>Запись на приём</h1>
+        <p class="lead">Оставьте заявку — администратор перезвонит, уточнит запрос и подтвердит время.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="booking-title">
+      <div class="container contacts-grid">
+        <!-- Форма записи -->
+        <div class="form-wrap" id="booking">
+          <h2 id="booking-title">Форма записи</h2>
+          <p class="muted">Поля со звёздочкой обязательны. Не указывайте в заявке сведения о здоровье, диагнозы и жалобы — их обсудим на приёме.</p>
+
+          <form id="booking-form" class="booking-form" novalidate>
+            <input type="hidden" name="source" id="field-source" value="">
+
+            <div class="field">
+              <label for="field-name">Имя *</label>
+              <input type="text" id="field-name" name="name" autocomplete="given-name" required minlength="2" maxlength="60" placeholder="Например, Анна">
+              <p class="error-text" data-error-for="field-name" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+              <label for="field-phone">Телефон *</label>
+              <input type="tel" id="field-phone" name="phone" autocomplete="tel" required inputmode="tel" placeholder="+7 (900) 000-00-00">
+              <p class="error-text" data-error-for="field-phone" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+              <label for="field-service">Услуга *</label>
+              <select id="field-service" name="service" required>
+                <option value="">Выберите услугу</option>
+                <option value="consultation">Консультация — 900 ₽</option>
+                <option value="hygiene">Профессиональная гигиена + консультация — 3 900 ₽ по акции</option>
+                <option value="caries">Лечение кариеса — от 5 200 ₽</option>
+                <option value="implant">Имплантация под ключ — от 48 000 ₽</option>
+                <option value="braces">Брекеты — от 65 000 ₽</option>
+                <option value="kids">Детский приём — 1 200 ₽</option>
+              </select>
+              <p class="error-text" data-error-for="field-service" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+              <label for="field-time">Удобное время *</label>
+              <select id="field-time" name="time" required>
+                <option value="">Выберите интервал</option>
+                <option value="morning">Утро — 09:00–12:00</option>
+                <option value="day">День — 12:00–16:00</option>
+                <option value="evening">Вечер — 16:00–21:00</option>
+              </select>
+              <p class="error-text" data-error-for="field-time" aria-live="polite"></p>
+            </div>
+
+            <div class="field field-consent">
+              <label class="consent-label">
+                <input type="checkbox" id="field-consent" name="consent" required>
+                <span>Я согласен(на) на обработку персональных данных и подтверждаю, что ознакомлен(а) с <a href="privacy.html" target="_blank" rel="noopener">политикой конфиденциальности</a>. *</span>
+              </label>
+              <p class="error-text" data-error-for="field-consent" aria-live="polite"></p>
+            </div>
+
+            <button class="btn btn-primary btn-wide" type="submit">Записаться на приём</button>
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+
+        <!-- Контакты -->
+        <aside class="contacts-info" aria-labelledby="contacts-title">
+          <h2 id="contacts-title">Контакты клиники</h2>
+          <p><strong>Адрес:</strong><br>614 115, г. Новоозёрск, ул. Садовая, д. 3, пом. 1</p>
+          <p><strong>Режим работы:</strong><br>Пн–Сб 09:00–21:00, Вс 10:00–16:00</p>
+          <p>
+            <strong>Телефон:</strong><br>
+            <a href="tel:+79004040440" data-event="contact_click" data-contact-type="tel" data-page-section="contacts">+7 (900) 404-04-40</a>
+          </p>
+          <p>
+            <strong>E-mail:</strong><br>
+            <a href="mailto:reception@belaya-liniya.example" data-event="contact_click" data-contact-type="email" data-page-section="contacts">reception@belaya-liniya.example</a>
+          </p>
+
+          <div class="messengers">
+            <a class="btn btn-messenger" href="https://t.me/belaya_liniya" target="_blank" rel="noopener"
+               data-event="messenger_click" data-messenger="telegram" data-page-section="contacts">Telegram</a>
+            <a class="btn btn-messenger btn-wa" href="https://wa.me/79004040440" target="_blank" rel="noopener"
+               data-event="messenger_click" data-messenger="whatsapp" data-page-section="contacts">WhatsApp</a>
+          </div>
+
+          <p>
+            <a href="https://yandex.ru/maps/?text=Новоозёрск%20Садовая%203" target="_blank" rel="noopener"
+               data-event="map_open" data-map-service="yandex_maps" data-page-section="contacts">Открыть на карте</a>
+          </p>
+          <p class="muted">Лицензия на медицинскую деятельность № Л041-99999-99/00000001.
+            <a href="#" data-event="license_open" data-page-section="contacts">Файл лицензии</a>
+          </p>
+          <p class="footer-warning">Имеются противопоказания. Необходима консультация специалиста.</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p class="footer-brand"><strong>ООО «Белая линия»</strong></p>
+        <p>614 115, г. Новоозёрск, ул. Садовая, д. 3, пом. 1</p>
+        <p>Пн–Сб 09:00–21:00, Вс 10:00–16:00</p>
+      </div>
+      <div>
+        <p><a href="tel:+79004040440" data-event="contact_click" data-contact-type="tel" data-page-section="footer">+7 (900) 404-04-40</a></p>
+        <p><a href="mailto:reception@belaya-liniya.example" data-event="contact_click" data-contact-type="email" data-page-section="footer">reception@belaya-liniya.example</a></p>
+        <p><a href="privacy.html">Политика конфиденциальности</a></p>
+      </div>
+      <div>
+        <p>Соцсети:</p>
+        <ul class="social-list">
+          <li><a href="https://t.me/belaya_liniya" target="_blank" rel="noopener" data-event="social_click" data-network="telegram" data-page-section="footer">Telegram</a></li>
+          <li><a href="https://vk.com/belaya_liniya" target="_blank" rel="noopener" data-event="social_click" data-network="vk" data-page-section="footer">ВКонтакте</a></li>
+          <li><a href="https://youtube.com/@belaya_liniya" target="_blank" rel="noopener" data-event="social_click" data-network="youtube" data-page-section="footer">YouTube</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-legal">
+      <p>Лицензия на медицинскую деятельность № Л041-99999-99/00000001.</p>
+      <p class="footer-warning">Имеются противопоказания. Необходима консультация специалиста.</p>
+    </div>
+  </footer>
+</body>
+</html>

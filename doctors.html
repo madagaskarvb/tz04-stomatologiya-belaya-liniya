@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Врачи — стоматология «Белая линия»</title>
+  <meta name="description" content="Врачи стоматологии «Белая линия»: терапевты, хирург-имплантолог, ортодонты, детский стоматолог, гигиенист.">
+  <meta property="og:title" content="Врачи — «Белая линия»">
+  <meta property="og:image" content="assets/og-cover.svg">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-8LQZ61CQ99"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-8LQZ61CQ99');
+  </script>
+  <script defer src="js/analytics.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body>
+  <!-- HEADER: как в services.html; активный пункт — «Врачи» -->
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <h1>Врачи клиники</h1>
+        <p class="lead">В штате 9 специалистов. Ниже — 4 карточки для демонстрации фильтра.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <label for="doctor-filter"><strong>Специальность</strong></label>
+        <select id="doctor-filter" style="margin: 8px 0 24px; min-height:46px;">
+          <option value="">Все</option>
+          <option value="Терапевт">Терапевт</option>
+          <option value="Хирург-имплантолог">Хирург-имплантолог</option>
+          <option value="Ортодонт">Ортодонт</option>
+          <option value="Детский стоматолог">Детский стоматолог</option>
+        </select>
+
+        <div class="grid grid-4" id="doctor-list">
+          <article class="card doctor-card" id="vetrova" data-doctor-specialty="Терапевт"
+                   data-event="doctor_view" data-doctor-id="vetrova" data-specialty="Терапевт">
+            <img src="assets/doctor-1.svg" alt="Портрет врача-терапевта Анны Ветровой" loading="lazy">
+            <h3>Анна Ветрова</h3><p class="muted">Терапевт · стаж 11 лет</p>
+            <p class="ai-note">Изображение создано нейросетью</p>
+          </article>
+          <article class="card doctor-card" id="sokolov" data-doctor-specialty="Хирург-имплантолог"
+                   data-event="doctor_view" data-doctor-id="sokolov" data-specialty="Хирург-имплантолог">
+            <img src="assets/doctor-2.svg" alt="Портрет хирурга-имплантолога Ильи Соколова" loading="lazy">
+            <h3>Илья Соколов</h3><p class="muted">Хирург-имплантолог · стаж 9 лет</p>
+            <p class="ai-note">Изображение создано нейросетью</p>
+          </article>
+          <article class="card doctor-card" id="lebedeva" data-doctor-specialty="Ортодонт"
+                   data-event="doctor_view" data-doctor-id="lebedeva" data-specialty="Ортодонт">
+            <img src="assets/doctor-3.svg" alt="Портрет ортодонта Марии Лебедевой" loading="lazy">
+            <h3>Мария Лебедева</h3><p class="muted">Ортодонт · стаж 7 лет</p>
+            <p class="ai-note">Изображение создано нейросетью</p>
+          </article>
+          <article class="card doctor-card" id="mironova" data-doctor-specialty="Детский стоматолог"
+                   data-event="doctor_view" data-doctor-id="mironova" data-specialty="Детский стоматолог">
+            <img src="assets/doctor-4.svg" alt="Портрет детского стоматолога Ольги Мироновой" loading="lazy">
+            <h3>Ольга Миронова</h3><p class="muted">Детский стоматолог · стаж 6 лет</p>
+            <p class="ai-note">Изображение создано нейросетью</p>
+          </article>
+        </div>
+
+        <p class="center" style="margin-top:24px;">
+          <a class="btn btn-primary" href="contacts.html#booking"
+             data-event="cta_click" data-button-name="doctors_booking" data-page-section="doctors">
+            Записаться к врачу
+          </a>
+        </p>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p class="footer-brand"><strong>ООО «Белая линия»</strong></p>
+        <p>614 115, г. Новоозёрск, ул. Садовая, д. 3, пом. 1</p>
+        <p>Пн–Сб 09:00–21:00, Вс 10:00–16:00</p>
+      </div>
+      <div>
+        <p><a href="tel:+79004040440" data-event="contact_click" data-contact-type="tel" data-page-section="footer">+7 (900) 404-04-40</a></p>
+        <p><a href="mailto:reception@belaya-liniya.example" data-event="contact_click" data-contact-type="email" data-page-section="footer">reception@belaya-liniya.example</a></p>
+        <p><a href="privacy.html">Политика конфиденциальности</a></p>
+      </div>
+      <div>
+        <p>Соцсети:</p>
+        <ul class="social-list">
+          <li><a href="https://t.me/belaya_liniya" target="_blank" rel="noopener" data-event="social_click" data-network="telegram" data-page-section="footer">Telegram</a></li>
+          <li><a href="https://vk.com/belaya_liniya" target="_blank" rel="noopener" data-event="social_click" data-network="vk" data-page-section="footer">ВКонтакте</a></li>
+          <li><a href="https://youtube.com/@belaya_liniya" target="_blank" rel="noopener" data-event="social_click" data-network="youtube" data-page-section="footer">YouTube</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-legal">
+      <p>Лицензия на медицинскую деятельность № Л041-99999-99/00000001.</p>
+      <p class="footer-warning">Имеются противопоказания. Необходима консультация специалиста.</p>
+    </div>
+  </footer>
+</body>
+</html>

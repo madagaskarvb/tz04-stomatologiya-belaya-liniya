@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Стоматология «Белая линия» в Новоозёрске — гигиена и консультация за 3 900 ₽</title>
+  <meta name="description" content="Стоматологическая клиника «Белая линия»: 9 врачей, 5 кресел, приём взрослых и детей. Акция: профессиональная гигиена и консультация за 3 900 ₽.">
+  <meta property="og:title" content="Стоматология «Белая линия» — запись на гигиену и консультацию">
+  <meta property="og:description" content="Профессиональная гигиена и консультация за 3 900 ₽. Онлайн-запись, Telegram, WhatsApp.">
+  <meta property="og:image" content="assets/og-cover.svg">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- GA4: заменить G-XXXXXXXXXX на ID ресурса -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-8LQZ61CQ99"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-8LQZ61CQ99', { 'debug_mode': true });
+  </script>
+  <script defer src="js/analytics.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="Белая линия — на главную">
+        <span class="logo-mark" aria-hidden="true">🦷</span>
+        <span class="logo-text">
+          <strong>Белая линия</strong>
+          <small>стоматологическая клиника</small>
+        </span>
+      </a>
+      <button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false" data-menu-toggle>☰</button>
+      <nav class="nav" id="site-nav" aria-label="Основное меню">
+        <a href="index.html" class="nav-link is-active" aria-current="page">Главная</a>
+        <a href="services.html" class="nav-link">Услуги</a>
+        <a href="doctors.html" class="nav-link">Врачи</a>
+        <a href="prices.html" class="nav-link">Цены</a>
+        <a href="checkup.html" class="nav-link">Памятка</a>
+        <a href="contacts.html" class="nav-link">Контакты</a>
+      </nav>
+      <a class="header-phone" href="tel:+79004040440"
+         data-event="contact_click"
+         data-contact-type="tel"
+         data-page-section="header">
+        +7 (900) 404-04-40
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 1. Первый экран -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Клиника работает с 2020 года · 5 кресел · 9 врачей</p>
+          <h1 id="hero-title">Профессиональная гигиена и консультация — <span>3 900 ₽</span></h1>
+          <p class="lead">«Белая линия» — стоматология для взрослых и детей из соседних жилых комплексов. Спокойный приём, понятный план лечения и запись в удобное время.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary"
+               href="contacts.html?service=hygiene#booking"
+               data-event="cta_click"
+               data-button-name="hero_booking"
+               data-page-section="hero">
+              Записаться на акцию
+            </a>
+            <a class="btn btn-ghost" href="services.html"
+               data-event="cta_click"
+               data-button-name="hero_services"
+               data-page-section="hero">
+              Все услуги и цены
+            </a>
+          </div>
+          <ul class="hero-facts">
+            <li>Пн–Сб 09:00–21:00</li>
+            <li>Вс 10:00–16:00</li>
+            <li>~1 100 пациентов в месяц</li>
+          </ul>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="promo-card">
+            <p class="promo-label">Акция с 1 ноября 2026</p>
+            <p class="promo-price">3 900 ₽</p>
+            <p class="promo-note">Профессиональная гигиена + консультация</p>
+            <p class="promo-old">Обычно: 4 500 ₽ + 900 ₽</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Направления -->
+    <section class="section" id="directions" aria-labelledby="directions-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="directions-title">Направления</h2>
+          <p>Шесть основных услуг клиники — от консультации до имплантации и брекетов.</p>
+        </div>
+        <div class="grid grid-3">
+          <article class="card service-card"
+                   data-event="service_view"
+                   data-service-name="Консультация"
+                   data-page-section="directions">
+            <h3>Консультация</h3>
+            <p>Осмотр, ответы на вопросы и предварительный план действий.</p>
+            <p class="price">900 ₽</p>
+            <a class="card-link" href="services.html#consultation">Подробнее</a>
+          </article>
+
+          <article class="card service-card is-promo"
+                   data-event="service_view"
+                   data-service-name="Профессиональная гигиена"
+                   data-page-section="directions">
+            <span class="badge">Акция</span>
+            <h3>Профессиональная гигиена</h3>
+            <p>Комплексная гигиена полости рта. По акции с консультацией — 3 900 ₽.</p>
+            <p class="price">4 500 ₽ <small>по акции 3 900 ₽</small></p>
+            <a class="card-link" href="services.html#hygiene">Подробнее</a>
+          </article>
+
+          <article class="card service-card"
+                   data-event="service_view"
+                   data-service-name="Лечение кариеса"
+                   data-page-section="directions">
+            <h3>Лечение кариеса</h3>
+            <p>Плановая терапия с обсуждением материалов и этапов до начала работы.</p>
+            <p class="price">от 5 200 ₽</p>
+            <a class="card-link" href="services.html#caries">Подробнее</a>
+          </article>
+
+          <article class="card service-card"
+                   data-event="service_view"
+                   data-service-name="Имплантация под ключ"
+                   data-page-section="directions">
+            <h3>Имплантация под ключ</h3>
+            <p>Консультация хирурга-имплантолога и поэтапное планирование.</p>
+            <p class="price">от 48 000 ₽</p>
+            <a class="card-link" href="services.html#implant">Подробнее</a>
+          </article>
+
+          <article class="card service-card"
+                   data-event="service_view"
+                   data-service-name="Брекеты"
+                   data-page-section="directions">
+            <h3>Брекеты</h3>
+            <p>Ортодонтический осмотр и варианты исправления прикуса.</p>
+            <p class="price">от 65 000 ₽</p>
+            <a class="card-link" href="services.html#braces">Подробнее</a>
+          </article>
+
+          <article class="card service-card"
+                   data-event="service_view"
+                   data-service-name="Детский приём"
+                   data-page-section="directions">
+            <h3>Детский приём</h3>
+            <p>Спокойный осмотр и лечение для детей 3–14 лет.</p>
+            <p class="price">1 200 ₽</p>
+            <a class="card-link" href="services.html#kids">Подробнее</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Врачи -->
+    <section class="section section-alt" id="doctors-preview" aria-labelledby="doctors-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="doctors-title">Врачи клиники</h2>
+          <p>В штате 9 специалистов: терапевты, хирург-имплантолог, ортодонты, детский стоматолог и гигиенист.</p>
+        </div>
+        <div class="grid grid-4">
+          <a class="card doctor-card" href="doctors.html#vetrova"
+             data-event="doctor_view"
+             data-doctor-id="vetrova"
+             data-specialty="Терапевт"
+             data-page-section="doctors_preview">
+            <img src="assets/doctor-1.svg" alt="Портрет врача-терапевта Анны Ветровой" width="320" height="320" loading="lazy">
+            <h3>Анна Ветрова</h3>
+            <p class="muted">Врач-терапевт</p>
+            <p class="ai-note">Изображение создано нейросетью</p>
+          </a>
+
+          <a class="card doctor-card" href="doctors.html#sokolov"
+             data-event="doctor_view"
+             data-doctor-id="sokolov"
+             data-specialty="Хирург-имплантолог"
+             data-page-section="doctors_preview">
+            <img src="assets/doctor-2.svg" alt="Портрет хирурга-имплантолога Ильи Соколова" width="320" height="320" loading="lazy">
+            <h3>Илья Соколов</h3>
+            <p class="muted">Хирург-имплантолог</p>
+            <p class="ai-note">Изображение создано нейросетью</p>
+          </a>
+
+          <a class="card doctor-card" href="doctors.html#lebedeva"
+             data-event="doctor_view"
+             data-doctor-id="lebedeva"
+             data-specialty="Ортодонт"
+             data-page-section="doctors_preview">
+            <img src="assets/doctor-3.svg" alt="Портрет врача-ортодонта Марии Лебедевой" width="320" height="320" loading="lazy">
+            <h3>Мария Лебедева</h3>
+            <p class="muted">Ортодонт</p>
+            <p class="ai-note">Изображение создано нейросетью</p>
+          </a>
+
+          <a class="card doctor-card" href="doctors.html#mironova"
+             data-event="doctor_view"
+             data-doctor-id="mironova"
+             data-specialty="Детский стоматолог"
+             data-page-section="doctors_preview">
+            <img src="assets/doctor-4.svg" alt="Портрет детского стоматолога Ольги Мироновой" width="320" height="320" loading="lazy">
+            <h3>Ольга Миронова</h3>
+            <p class="muted">Детский стоматолог</p>
+            <p class="ai-note">Изображение создано нейросетью</p>
+          </a>
+        </div>
+        <p class="center"><a class="btn btn-ghost" href="doctors.html">Смотреть всех 9 врачей</a></p>
+      </div>
+    </section>
+
+    <!-- 4. Как проходит первый приём -->
+    <section class="section" id="first-visit" aria-labelledby="visit-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="visit-title">Как проходит первый приём</h2>
+          <p>Четыре понятных шага без спешки и навязанных решений.</p>
+        </div>
+        <ol class="steps">
+          <li>
+            <strong>Запись</strong>
+            <p>Вы оставляете заявку на сайте или пишете в Telegram. Администратор перезванивает и уточняет удобное время.</p>
+          </li>
+          <li>
+            <strong>Осмотр и консультация</strong>
+            <p>Врач осматривает полость рта, отвечает на вопросы и объясняет, что происходит.</p>
+          </li>
+          <li>
+            <strong>План лечения</strong>
+            <p>Вы получаете понятный план с этапами и стоимостью. Решение принимаете вы.</p>
+          </li>
+          <li>
+            <strong>Начало лечения</strong>
+            <p>Следующий визит согласуется заранее — в удобное для вас время.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 5. Повторный призыв к записи -->
+    <section class="section cta-band" aria-labelledby="repeat-cta-title">
+      <div class="container cta-band-inner">
+        <div>
+          <h2 id="repeat-cta-title">Запишитесь на гигиену и консультацию за 3 900 ₽</h2>
+          <p>Акция действует с 1 ноября 2026 года. Администратор свяжется с вами и подтвердит время.</p>
+        </div>
+        <a class="btn btn-light"
+           href="contacts.html?service=hygiene#booking"
+           data-event="cta_click"
+           data-button-name="repeat_booking"
+           data-page-section="repeat_cta">
+          Оставить заявку
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p class="footer-brand"><strong>ООО «Белая линия»</strong></p>
+        <p>614 115, г. Новоозёрск, ул. Садовая, д. 3, пом. 1</p>
+        <p>Пн–Сб 09:00–21:00, Вс 10:00–16:00</p>
+      </div>
+      <div>
+        <p><a href="tel:+79004040440" data-event="contact_click" data-contact-type="tel" data-page-section="footer">+7 (900) 404-04-40</a></p>
+        <p><a href="mailto:reception@belaya-liniya.example" data-event="contact_click" data-contact-type="email" data-page-section="footer">reception@belaya-liniya.example</a></p>
+        <p><a href="privacy.html">Политика конфиденциальности</a></p>
+      </div>
+      <div>
+        <p>Соцсети:</p>
+        <ul class="social-list">
+          <li><a href="https://t.me/belaya_liniya" target="_blank" rel="noopener" data-event="social_click" data-network="telegram" data-page-section="footer">Telegram</a></li>
+          <li><a href="https://vk.com/belaya_liniya" target="_blank" rel="noopener" data-event="social_click" data-network="vk" data-page-section="footer">ВКонтакте</a></li>
+          <li><a href="https://youtube.com/@belaya_liniya" target="_blank" rel="noopener" data-event="social_click" data-network="youtube" data-page-section="footer">YouTube</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-legal">
+      <p>Лицензия на медицинскую деятельность № Л041-99999-99/00000001.</p>
+      <p class="footer-warning">Имеются противопоказания. Необходима консультация специалиста.</p>
+    </div>
+  </footer>
+</body>
+</html>
