@@ -5,8 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Страница не найдена — «Белая линия»</title>
   <meta name="description" content="Страница не найдена.">
+  <meta property="og:title" content="Страница не найдена — «Белая линия»">
+  <meta property="og:description" content="Страница не найдена.">
+  <meta property="og:image" content="assets/og-cover.svg">
+  <meta property="og:type" content="website">
   <meta name="robots" content="noindex">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-8LQZ61CQ99"></script>
@@ -17,8 +23,38 @@
     gtag('config', 'G-8LQZ61CQ99', { 'debug_mode': true });
   </script>
   <script defer src="js/analytics.js"></script>
+  <script defer src="js/main.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="Белая линия — на главную">
+        <span class="logo-mark" aria-hidden="true">🦷</span>
+        <span class="logo-text">
+          <strong>Белая линия</strong>
+          <small>стоматологическая клиника</small>
+        </span>
+      </a>
+      <button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false" data-menu-toggle>☰</button>
+      <nav class="nav" id="site-nav" aria-label="Основное меню">
+        <a href="index.html" class="nav-link">Главная</a>
+        <a href="services.html" class="nav-link">Услуги</a>
+        <a href="doctors.html" class="nav-link">Врачи</a>
+        <a href="prices.html" class="nav-link">Цены</a>
+        <a href="checkup.html" class="nav-link">Памятка</a>
+        <a href="contacts.html" class="nav-link">Контакты</a>
+      </nav>
+      <a class="header-phone" href="tel:+79004040440"
+         data-event="contact_click"
+         data-contact-type="tel"
+         data-page-section="header">
+        +7 (900) 404-04-40
+      </a>
+    </div>
+  </header>
+
   <main id="main" class="section">
     <div class="container narrow center">
       <h1>404 — страница не найдена</h1>
@@ -29,5 +65,32 @@
       </p>
     </div>
   </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p class="footer-brand"><strong>ООО «Белая линия»</strong></p>
+        <p>614 115, г. Новоозёрск, ул. Садовая, д. 3, пом. 1</p>
+        <p>Пн–Сб 09:00–21:00, Вс 10:00–16:00</p>
+      </div>
+      <div>
+        <p><a href="tel:+79004040440" data-event="contact_click" data-contact-type="tel" data-page-section="footer">+7 (900) 404-04-40</a></p>
+        <p><a href="mailto:reception@belaya-liniya.example" data-event="contact_click" data-contact-type="email" data-page-section="footer">reception@belaya-liniya.example</a></p>
+        <p><a href="privacy.html">Политика конфиденциальности</a></p>
+      </div>
+      <div>
+        <p>Соцсети:</p>
+        <ul class="social-list">
+          <li><a href="https://t.me/belaya_liniya" target="_blank" rel="noopener" data-event="social_click" data-network="telegram" data-page-section="footer">Telegram</a></li>
+          <li><a href="https://vk.com/belaya_liniya" target="_blank" rel="noopener" data-event="social_click" data-network="vk" data-page-section="footer">ВКонтакте</a></li>
+          <li><a href="https://youtube.com/@belaya_liniya" target="_blank" rel="noopener" data-event="social_click" data-network="youtube" data-page-section="footer">YouTube</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-legal">
+      <p>Лицензия на медицинскую деятельность № Л041-99999-99/00000001.</p>
+      <p class="footer-warning">Имеются противопоказания. Необходима консультация специалиста.</p>
+    </div>
+  </footer>
 </body>
 </html>

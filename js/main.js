@@ -11,60 +11,61 @@
     });
   }
 
-    var promoBtn = document.getElementById('promo-copy');
-    if (promoBtn) {
+  // Копирование промокода
+  var promoBtn = document.getElementById('promo-copy');
+  if (promoBtn) {
     promoBtn.addEventListener('click', function () {
-        var done = function () {
+      var done = function () {
         if (window.blAnalytics) window.blAnalytics.track('promo_copy', { promo_code: 'CHECK500' });
         promoBtn.textContent = 'Скопировано';
-        };
-        if (navigator.clipboard && navigator.clipboard.writeText) {
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText('CHECK500').then(done, done);
-        } else {
+      } else {
         done();
-        }
+      }
     });
-    }
+  }
 
-    // Поиск по прайсу (debounce 1 сек)
-    var priceInput = document.getElementById('price-search');
-    if (priceInput) {
+  // Поиск по прайсу (debounce 1 сек)
+  var priceInput = document.getElementById('price-search');
+  if (priceInput) {
     var pRows = document.querySelectorAll('#price-table tbody tr');
     var timer;
     priceInput.addEventListener('input', function () {
-        clearTimeout(timer);
-        timer = setTimeout(function () {
+      clearTimeout(timer);
+      timer = setTimeout(function () {
         var term = priceInput.value.trim().toLowerCase();
         var count = 0;
         pRows.forEach(function (r) {
-            var m = !term || r.textContent.toLowerCase().indexOf(term) !== -1;
-            r.style.display = m ? '' : 'none';
-            if (m) count++;
+          var m = !term || r.textContent.toLowerCase().indexOf(term) !== -1;
+          r.style.display = m ? '' : 'none';
+          if (m) count++;
         });
         if (window.blAnalytics) {
-            window.blAnalytics.track('price_search', {
+          window.blAnalytics.track('price_search', {
             search_term: priceInput.value.trim(),
             results_count: String(count)
-            });
+          });
         }
-        }, 1000);
+      }, 1000);
     });
-    }
+  }
 
-    // Фильтр врачей
-    var dfilter = document.getElementById('doctor-filter');
-    if (dfilter) {
+  // Фильтр врачей
+  var dfilter = document.getElementById('doctor-filter');
+  if (dfilter) {
     var dcards = document.querySelectorAll('[data-doctor-specialty]');
     dfilter.addEventListener('change', function () {
-        var spec = dfilter.value;
-        dcards.forEach(function (c) {
+      var spec = dfilter.value;
+      dcards.forEach(function (c) {
         c.style.display = (!spec || c.dataset.doctorSpecialty === spec) ? '' : 'none';
-        });
-        if (window.blAnalytics) {
+      });
+      if (window.blAnalytics) {
         window.blAnalytics.track('doctor_filter', { specialty: spec || 'all' });
-        }
+      }
     });
-    }
+  }
 
   // Выбор услуги -> переход к форме
   document.querySelectorAll('.js-select-service').forEach(function (btn) {
@@ -135,6 +136,7 @@
   // Маска телефона +7 (XXX) XXX-XX-XX
   if (phoneInput) {
     phoneInput.addEventListener('input', function () {
+      var d = phoneInput.value.replace(/\D/g, '').slice(0, 11);
       if (d.length && d[0] === '8') {
         d = '7' + d.slice(1);
       } else if (d.length && d[0] !== '7') {
@@ -156,6 +158,7 @@
     if (input) input.classList.add('is-invalid');
     if (err) err.textContent = message;
   }
+
   function clearErrors() {
     ['field-name', 'field-phone', 'field-email', 'field-service', 'field-time', 'field-consent'].forEach(function (id) {
       var input = document.getElementById(id);
@@ -177,24 +180,30 @@
     if (!name.value.trim() || name.value.trim().length < 2) {
       errors.push({ id: 'field-name', field: 'name', type: 'empty', message: 'Укажите имя (минимум 2 символа).' });
     }
+
     var digits = phone.value.replace(/\D/g, '');
     if (!digits) {
       errors.push({ id: 'field-phone', field: 'phone', type: 'empty', message: 'Укажите телефон.' });
     } else if (!/^7\d{10}$/.test(digits)) {
       errors.push({ id: 'field-phone', field: 'phone', type: 'invalid_phone', message: 'Введите телефон в формате +7 (900) 000-00-00.' });
     }
+
     if (email.value.trim() && !/^\S+@\S+\.\S+$/.test(email.value.trim())) {
       errors.push({ id: 'field-email', field: 'email', type: 'invalid_email', message: 'Проверьте e-mail.' });
     }
+
     if (!service.value) {
       errors.push({ id: 'field-service', field: 'service', type: 'empty', message: 'Выберите услугу.' });
     }
+
     if (!time.value) {
       errors.push({ id: 'field-time', field: 'preferred_time', type: 'empty', message: 'Выберите удобное время.' });
     }
+
     if (!consent.checked) {
       errors.push({ id: 'field-consent', field: 'consent', type: 'no_consent', message: 'Нужно согласие на обработку персональных данных.' });
     }
+
     return errors;
   }
 
