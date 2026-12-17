@@ -20,7 +20,7 @@
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-    gtag('config', 'G-8LQZ61CQ99');
+    gtag('config', 'G-8LQZ61CQ99', { 'debug_mode': true });
   </script>
   <script defer src="js/analytics.js"></script>
   <script defer src="js/main.js"></script>
@@ -66,54 +66,65 @@
           <p class="muted">Поля со звёздочкой обязательны. Не указывайте в заявке сведения о здоровье, диагнозы и жалобы — их обсудим на приёме.</p>
 
           <form id="booking-form" class="booking-form" novalidate>
-            <input type="hidden" name="source" id="field-source" value="">
+            <input type="hidden" name="request_id" id="field-request-id" value="">
+            <input type="hidden" name="utm_source"   id="field-utm-source"   value="direct">
+            <input type="hidden" name="utm_medium"   id="field-utm-medium"   value="none">
+            <input type="hidden" name="utm_campaign" id="field-utm-campaign" value="not_set">
+            <input type="hidden" name="utm_content"  id="field-utm-content"  value="not_set">
 
             <div class="field">
-              <label for="field-name">Имя *</label>
-              <input type="text" id="field-name" name="name" autocomplete="given-name" required minlength="2" maxlength="60" placeholder="Например, Анна">
-              <p class="error-text" data-error-for="field-name" aria-live="polite"></p>
+                <label for="field-name">Имя *</label>
+                <input type="text" id="field-name" name="name" autocomplete="given-name" required minlength="2" maxlength="60" placeholder="Например, Анна">
+                <p class="error-text" data-error-for="field-name" aria-live="polite"></p>
             </div>
 
             <div class="field">
-              <label for="field-phone">Телефон *</label>
-              <input type="tel" id="field-phone" name="phone" autocomplete="tel" required inputmode="tel" placeholder="+7 (900) 000-00-00">
-              <p class="error-text" data-error-for="field-phone" aria-live="polite"></p>
+                <label for="field-phone">Телефон *</label>
+                <input type="tel" id="field-phone" name="phone" autocomplete="tel" required inputmode="tel" placeholder="+7 (900) 000-00-00">
+                <p class="error-text" data-error-for="field-phone" aria-live="polite"></p>
             </div>
 
             <div class="field">
-              <label for="field-service">Услуга *</label>
-              <select id="field-service" name="service" required>
+                <label for="field-email">E-mail</label>
+                <input type="email" id="field-email" name="email" autocomplete="email" inputmode="email" placeholder="you@example.com">
+                <p class="error-text" data-error-for="field-email" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+                <label for="field-service">Услуга *</label>
+                <select id="field-service" name="service" required>
                 <option value="">Выберите услугу</option>
-                <option value="consultation">Консультация — 900 ₽</option>
+                <option value="consult">Консультация — 900 ₽</option>
                 <option value="hygiene">Профессиональная гигиена + консультация — 3 900 ₽ по акции</option>
-                <option value="caries">Лечение кариеса — от 5 200 ₽</option>
+                <option value="treatment">Лечение кариеса — от 5 200 ₽</option>
                 <option value="implant">Имплантация под ключ — от 48 000 ₽</option>
                 <option value="braces">Брекеты — от 65 000 ₽</option>
                 <option value="kids">Детский приём — 1 200 ₽</option>
-              </select>
-              <p class="error-text" data-error-for="field-service" aria-live="polite"></p>
+                </select>
+                <p class="error-text" data-error-for="field-service" aria-live="polite"></p>
             </div>
 
             <div class="field">
-              <label for="field-time">Удобное время *</label>
-              <select id="field-time" name="time" required>
+                <label for="field-time">Удобное время *</label>
+                <select id="field-time" name="preferred_time" required>
                 <option value="">Выберите интервал</option>
                 <option value="morning">Утро — 09:00–12:00</option>
                 <option value="day">День — 12:00–16:00</option>
                 <option value="evening">Вечер — 16:00–21:00</option>
-              </select>
-              <p class="error-text" data-error-for="field-time" aria-live="polite"></p>
+                <option value="weekend">Выходные — Сб/Вс</option>
+                </select>
+                <p class="error-text" data-error-for="field-time" aria-live="polite"></p>
             </div>
 
             <div class="field field-consent">
-              <label class="consent-label">
+                <label class="consent-label">
                 <input type="checkbox" id="field-consent" name="consent" required>
                 <span>Я согласен(на) на обработку персональных данных и подтверждаю, что ознакомлен(а) с <a href="privacy.html" target="_blank" rel="noopener">политикой конфиденциальности</a>. *</span>
-              </label>
-              <p class="error-text" data-error-for="field-consent" aria-live="polite"></p>
+                </label>
+                <p class="error-text" data-error-for="field-consent" aria-live="polite"></p>
             </div>
 
-            <button class="btn btn-primary btn-wide" type="submit">Записаться на приём</button>
+            <button class="btn btn-primary btn-wide" type="submit" id="booking-submit">Записаться на приём</button>
             <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
           </form>
         </div>
