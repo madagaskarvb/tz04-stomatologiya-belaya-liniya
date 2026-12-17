@@ -92,7 +92,7 @@
   var serviceSelect = document.getElementById('field-service');
 
   // Приёмник заявок: URL Apps Script после деплоя
-  var RECEIVER_ENDPOINT = 'https://script.google.com/macros/s/ВСТАВЬТЕ_ID/exec';
+  var RECEIVER_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxkgg9Aw9Buf__WxxSDpzSl4zCHcGlMay0uDLZ89SfIoiCa8izrXEVBhA9wmrztNiul/exec';
 
   // request_id = REQ- + UUID
   function generateRequestId() {
@@ -135,9 +135,11 @@
   // Маска телефона +7 (XXX) XXX-XX-XX
   if (phoneInput) {
     phoneInput.addEventListener('input', function () {
-      var d = phoneInput.value.replace(/\D/g, '').slice(0, 11);
-      if (d.length === 11 && d[0] === '8') d = '7' + d.slice(1);
-      if (d.length && d[0] !== '7') d = '7' + d.slice(0, 10);
+      if (d.length && d[0] === '8') {
+        d = '7' + d.slice(1);
+      } else if (d.length && d[0] !== '7') {
+        d = '7' + d.slice(0, 10);
+      }
       var out = '';
       if (d.length) out = '+' + d[0];
       if (d.length > 1) out += ' (' + d.slice(1, 4);
@@ -251,7 +253,10 @@
             lead_source:  payload.utm_source
           });
         }
-        window.location.href = 'thanks.html?request_id=' + encodeURIComponent(result.request_id || payload.request_id);
+        setTimeout(function () {
+          window.location.href = 'thanks.html?request_id=' +
+            encodeURIComponent(result.request_id || payload.request_id);
+        }, 400);
       } else {
         throw new Error((result && result.error) || 'receiver_not_ok');
       }
