@@ -154,14 +154,18 @@ h3 { font-size: 20px; font-weight: 700; }
   background: #fff; border: 1px solid var(--border); border-radius: var(--radius);
   padding: 20px; position: relative; counter-increment: step;
 }
+.steps li p { margin: 8px 0 0; }
 .steps li::before {
   content: counter(step); display: inline-flex; align-items: center; justify-content: center;
   width: 32px; height: 32px; border-radius: 50%; background: var(--teal-dark); color: #fff;
   font-weight: 800; margin-bottom: 10px;
 }
 
+/* Убирает белый разрыв над CTA-полосой */
+#first-visit { padding-bottom: 0; }
+
 /* CTA band */
-.cta-band { background: var(--teal-dark); color: #fff; }
+.cta-band { background: var(--teal-dark); color: #fff; padding: 48px 0; }
 .cta-band h2 { color: #fff; }
 .cta-band p { color: #e6f6f5; }
 .cta-band-inner { display: flex; gap: 20px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
@@ -193,7 +197,7 @@ h3 { font-size: 20px; font-weight: 700; }
 .social-list { list-style: none; padding: 0; margin: 0; display: flex; gap: 12px; flex-wrap: wrap; }
 
 /* Footer */
-.site-footer { background: var(--graphite); color: #dbe4e8; padding: 40px 0 24px; margin-top: 40px; }
+.site-footer { background: var(--graphite); color: #dbe4e8; padding: 40px 0 24px; margin-top: 0; }
 .site-footer a { color: #9fe0dc; }
 .site-footer a:hover { color: #fff; }
 .footer-grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 24px; margin-bottom: 24px; }
@@ -223,6 +227,8 @@ h3 { font-size: 20px; font-weight: 700; }
 @media (max-width: 640px) {
   .grid-2, .grid-3, .grid-4, .steps, .footer-grid { grid-template-columns: 1fr; }
   .section { padding: 44px 0; }
+  #first-visit { padding-bottom: 0; }
+  .cta-band { padding: 40px 0; }
   .hero { padding: 32px 0 40px; }
   .btn { width: 100%; }
   .hero-actions .btn, .messengers .btn { width: 100%; }
