@@ -92,10 +92,8 @@
   var emailInput = document.getElementById('field-email');
   var serviceSelect = document.getElementById('field-service');
 
-  // Приёмник заявок: URL Apps Script после деплоя
   var RECEIVER_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxkgg9Aw9Buf__WxxSDpzSl4zCHcGlMay0uDLZ89SfIoiCa8izrXEVBhA9wmrztNiul/exec';
 
-  // request_id = REQ- + UUID
   function generateRequestId() {
     if (window.crypto && crypto.randomUUID) return 'REQ-' + crypto.randomUUID();
     return 'REQ-' + 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
@@ -105,18 +103,39 @@
     });
   }
 
-  // Заполнить скрытые UTM из sessionStorage с дефолтами
+  // Заполнить скрытые UTM из сохранённой атрибуции с дефолтами
   function fillAttribution() {
     var saved = {};
-    try { saved = JSON.parse(sessionStorage.getItem('bl_attribution') || '{}'); } catch (e) {}
+    if (window.blAnalytics && typeof window.blAnalytics.getAttribution === 'function') {
+      saved = window.blAnalytics.getAttribution() || {};
+    } else {
+      try {
+        saved = JSON.parse(sessionStorage.getItem('bl_attribution') || '{}') || {};
+      } catch (e) { saved = {}; }
+      if (!saved.utm_source) {
+        try {
+          var ls = JSON.parse(localStorage.getItem('bl_attribution') || '{}');
+          if (ls && ls.utm_source) saved = ls;
+        } catch (e) {}
+      }
+    }
+
     var set = function (id, key, def) {
       var el = document.getElementById(id);
       if (el) el.value = (saved[key] && saved[key] !== '') ? saved[key] : def;
     };
+
     set('field-utm-source',   'utm_source',   'direct');
     set('field-utm-medium',   'utm_medium',   'none');
     set('field-utm-campaign', 'utm_campaign', 'not_set');
     set('field-utm-content',  'utm_content',  'not_set');
+
+    console.info('[form] attribution filled:', {
+      utm_source:   document.getElementById('field-utm-source')   ? document.getElementById('field-utm-source').value   : null,
+      utm_medium:   document.getElementById('field-utm-medium')   ? document.getElementById('field-utm-medium').value   : null,
+      utm_campaign: document.getElementById('field-utm-campaign') ? document.getElementById('field-utm-campaign').value : null,
+      utm_content:  document.getElementById('field-utm-content')  ? document.getElementById('field-utm-content').value  : null
+    });
   }
 
   // Предзаполнение услуги из URL
@@ -239,7 +258,8 @@
       consent:        true
     };
 
-    // Кнопка неактивна во время отправки
+    console.info('[form] payload:', payload);
+
     if (submitBtn) {
       submitBtn.disabled = true;
       submitBtn.dataset.text = submitBtn.textContent;
@@ -247,7 +267,6 @@
     }
     if (statusEl) statusEl.textContent = '';
 
-    // text/plain — чтобы не было preflight-запроса к Apps Script
     fetch(RECEIVER_ENDPOINT, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
